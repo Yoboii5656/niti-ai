@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+chroma.sqlite3
+uni_setu_plain.sql
+*.log
+.vscode/
+.idea/
+1dd6103f-e076-4f51-a3b9-9c54dac3d082/
+6bbd589c-7d06-46da-85dd-f71646409456/
