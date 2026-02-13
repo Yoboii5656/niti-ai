@@ -16,9 +16,6 @@ class Config:
     # Supabase Configuration
     SUPABASE_CONNECTION_STRING = os.getenv("SUPABASE_CONNECTION_STRING")
 
-    # Ollama Configuration
-    OLLAMA_API_URL = os.getenv("OLLAMA_API_URL", "http://localhost:11434")
-    OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "mistral")
 
     # Pucho Configuration
     PUCHO_API_KEY = os.getenv("PUCHO_API_KEY")
@@ -30,6 +27,12 @@ class Config:
 
     # Vanna Configuration
     VANNA_MODEL_NAME = os.getenv("VANNA_MODEL_NAME", "accounting_vanna_model")
+
+    # RAG Configuration
+    SIMILARITY_THRESHOLD = float(os.getenv("SIMILARITY_THRESHOLD", "0.7"))
+    N_RESULTS_SQL = int(os.getenv("N_RESULTS_SQL", "10"))
+    N_RESULTS_DDL = int(os.getenv("N_RESULTS_DDL", "10"))
+    N_RESULTS_DOC = int(os.getenv("N_RESULTS_DOC", "5"))
 
     @classmethod
     def validate_config(cls):
