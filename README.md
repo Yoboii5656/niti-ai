@@ -1,13 +1,13 @@
 # Vanna AI Text-to-SQL 
 
-This is an intelligent Text-to-SQL web application that leverages **Vanna AI** alongside a custom LLM integration via **Pucho.ai**. It allows users to ask natural language questions about their database and automatically generates, corrects, and executes SQL queries to provide accurate data.
+This is an intelligent Text-to-SQL web application that leverages **Vanna AI** alongside a custom LLM integration . It allows users to ask natural language questions about their database and automatically generates, corrects, and executes SQL queries to provide accurate data.
 
 The project is built with a Flask-based web UI and uses ChromaDB for Retrieval-Augmented Generation (RAG) to provide context-aware SQL generation based on your database schema and prior training data.
 
 ## 🚀 Features
 
 - **Natural Language to SQL:** Ask questions in plain English and get SQL queries instantly.
-- **Custom LLM Integration:** Uses the Pucho.ai API (`z-ai/glm-4.7`) for powerful and accurate SQL inference.
+- **Custom LLM Integration:** Uses  API (`z-ai/glm-4.7`) for powerful and accurate SQL inference.
 - **Self-Correcting Queries:** Built-in self-correction logic that validates SQL syntax and re-prompts the LLM upon failure.
 - **RAG-powered:** Uses **ChromaDB** to store and retrieve database DDLs, documentation, and example queries to improve SQL generation accuracy.
 - **Web UI:** Interactive web interface powered by Vanna's built-in Flask app (with charts disabled for raw data focus).
@@ -63,10 +63,10 @@ Create a `.env` file in the root directory (or update the existing one) with you
 
 ```env
 # Pucho.ai API Configuration
-PUCHO_API_KEY=your_pucho_api_key
-PUCHO_API_URL=your_pucho_api_url
-PUCHO_USER_ID=your_pucho_user_id
-PUCHO_MODEL=z-ai/glm-4.7
+API_KEY=your_api_key
+API_URL=your_api_url
+USER_ID=your_user_id
+MODEL=z-ai/glm-4.7
 
 # Vanna Configuration
 VANNA_MODEL_NAME=your_chromadb_collection_name
