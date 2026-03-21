@@ -1,4 +1,4 @@
-# Vanna AI Text-to-SQL with Pucho.ai
+# Vanna AI Text-to-SQL 
 
 This is an intelligent Text-to-SQL web application that leverages **Vanna AI** alongside a custom LLM integration via **Pucho.ai**. It allows users to ask natural language questions about their database and automatically generates, corrects, and executes SQL queries to provide accurate data.
 
