@@ -1,13 +1,13 @@
-# NITI.ai - Text-to-SQL with Vanna AI & Pucho API
+# Vanna AI Text-to-SQL with Pucho.ai
 
-NITI.ai is an intelligent Text-to-SQL web application that leverages **Vanna AI** alongside a custom LLM integration via the **Pucho API**. It allows users to ask natural language questions about their database and automatically generates, corrects, and executes SQL queries to provide accurate data.
+This is an intelligent Text-to-SQL web application that leverages **Vanna AI** alongside a custom LLM integration via **Pucho.ai**. It allows users to ask natural language questions about their database and automatically generates, corrects, and executes SQL queries to provide accurate data.
 
 The project is built with a Flask-based web UI and uses ChromaDB for Retrieval-Augmented Generation (RAG) to provide context-aware SQL generation based on your database schema and prior training data.
 
 ## 🚀 Features
 
 - **Natural Language to SQL:** Ask questions in plain English and get SQL queries instantly.
-- **Custom LLM Integration:** Uses the Pucho API (`z-ai/glm-4.7`) for powerful and accurate SQL inference.
+- **Custom LLM Integration:** Uses the Pucho.ai API (`z-ai/glm-4.7`) for powerful and accurate SQL inference.
 - **Self-Correcting Queries:** Built-in self-correction logic that validates SQL syntax and re-prompts the LLM upon failure.
 - **RAG-powered:** Uses **ChromaDB** to store and retrieve database DDLs, documentation, and example queries to improve SQL generation accuracy.
 - **Web UI:** Interactive web interface powered by Vanna's built-in Flask app (with charts disabled for raw data focus).
@@ -21,7 +21,7 @@ The project is built with a Flask-based web UI and uses ChromaDB for Retrieval-A
 - **Vanna AI** (Core RAG & Text-to-SQL logic)
 - **Flask** (Web Application UI)
 - **ChromaDB** (Local Vector Database for RAG)
-- **Pucho API** (LLM Provider)
+- **Pucho.ai API** (LLM Provider)
 - **Postgres / Supabase** (Database engine)
 
 ---
@@ -40,7 +40,7 @@ Ensure you have the following installed on your local machine:
 **1. Clone the repository** (if you haven't already):
 ```bash
 git clone https://github.com/Yoboii5656/VANNA-AI.git
-cd NITI.ai
+cd VANNA-AI
 ```
 
 **2. Create a virtual environment** (Optional but recommended):
@@ -62,7 +62,7 @@ pip install vanna flask chromadb psycopg2-binary requests python-dotenv
 Create a `.env` file in the root directory (or update the existing one) with your API keys and database credentials:
 
 ```env
-# Pucho API Configuration
+# Pucho.ai API Configuration
 PUCHO_API_KEY=your_pucho_api_key
 PUCHO_API_URL=your_pucho_api_url
 PUCHO_USER_ID=your_pucho_user_id
@@ -103,14 +103,14 @@ python app.py
 Open your web browser and navigate to:
 **http://localhost:8084**
 
-You can now type natural language questions in the interface. The application will retrieve relevant schema info from ChromaDB, query the Pucho LLM, execute the resulting SQL against your Postgres database, and display the results!
+You can now type natural language questions in the interface. The application will retrieve relevant schema info from ChromaDB, query the Pucho.ai LLM, execute the resulting SQL against your Postgres database, and display the results!
 
 ---
 
 ## 📂 Project Structure
 
 - `app.py`: Main Flask application entry point. Initializes Vanna, connects the DB, and starts the web server.
-- `vanna_pucho.py`: Custom Vanna class overwriting the default LLM behavior to integrate the Pucho API for SQL generation.
+- `vanna_pucho.py`: Custom Vanna class overwriting the default LLM behavior to integrate the Pucho.ai API for SQL generation.
 - `config.py`: Loads environment configurations.
 - `db_connector.py`: PostgreSQL connection handler (Supabase).
 - `train_model.py` / `Train_model1.py`: Scripts to feed database schemas, documentation, and example queries into the vector store.
@@ -121,4 +121,4 @@ You can now type natural language questions in the interface. The application wi
 ---
 
 ## 🤝 Contributing
-Feel free to open issues or submit pull requests if you want to improve NITI.ai.
+Feel free to open issues or submit pull requests.
