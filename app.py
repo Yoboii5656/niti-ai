@@ -3,8 +3,11 @@ Vanna AI Web UI Application
 Uses Vanna's built-in Flask UI to provide a web interface
 """
 
+import os
+
+from flask import render_template
 from vanna.legacy.flask import VannaFlaskApp
-from vanna_pucho import VannaPucho
+from vanna_ollama import VannaOllama
 from config import Config
 from db_connector import PostgresConnector
 
@@ -33,12 +36,10 @@ class NoChartVannaFlaskApp(VannaFlaskApp):
 
 
 # Initialize Vanna
-print("Initializing Vanna AI with Pucho...")
+print("Initializing Vanna AI with local Ollama model...")
 vanna_config = {
-    "pucho_api_key": Config.PUCHO_API_KEY,
-    "pucho_api_url": Config.PUCHO_API_URL,
-    "pucho_user_id": Config.PUCHO_USER_ID,
-    "pucho_model": Config.PUCHO_MODEL,
+    "ollama_host": Config.OLLAMA_HOST,
+    "ollama_model": Config.OLLAMA_MODEL,
     "model": Config.VANNA_MODEL_NAME,
     "similarity_threshold": Config.SIMILARITY_THRESHOLD,
     "n_results_sql": Config.N_RESULTS_SQL,
@@ -46,7 +47,7 @@ vanna_config = {
     "n_results_doc": Config.N_RESULTS_DOC,
 }
 
-vn = VannaPucho(config=vanna_config)
+vn = VannaOllama(config=vanna_config)
 
 # Create persistent database connection
 db = PostgresConnector(Config.SUPABASE_CONNECTION_STRING)
@@ -67,6 +68,40 @@ vn.run_sql_is_set = True
 print("Starting Vanna Web UI (charts disabled)...")
 app = NoChartVannaFlaskApp(vn, allow_llm_to_see_data=True)
 
+# ---------------------------------------------------------------------------
+# Custom Vercel-style UI
+# This UI becomes the DEFAULT landing page ("/" and "/ui"). It reuses Vanna's
+# existing /api/v0/* endpoints. The classic bundled interface stays reachable
+# at "/classic".
+# ---------------------------------------------------------------------------
+_templates_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "templates")
+app.flask_app.template_folder = _templates_dir
+
+
+@app.flask_app.route("/ui")
+def custom_ui():
+    return render_template("ui.html")
+
+
+@app.flask_app.before_request
+def serve_custom_home():
+    """Serve the custom UI at the root path before Vanna's catch-all handles it.
+
+    Only the exact root path "/" is intercepted. Everything else (the API,
+    assets, and "/classic") falls through to Vanna's own routing.
+    """
+    from flask import request
+
+    if request.path == "/":
+        return render_template("ui.html")
+    # Let people still reach the original bundled UI explicitly.
+    if request.path == "/classic":
+        request.environ["PATH_INFO"] = "/"
+    return None
+
+
 if __name__ == "__main__":
     # Run the app
+    print("\n→ Niti AI (new black UI):  http://localhost:8084/")
+    print("→ Classic Vanna UI:        http://localhost:8084/classic\n")
     app.run(port=8084)

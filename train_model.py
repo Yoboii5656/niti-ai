@@ -2,7 +2,7 @@
 Script to train Vanna AI with database schema, SQL examples, and Q&A pairs
 """
 
-from vanna_pucho import VannaPucho
+from vanna_ollama import VannaOllama
 from config import Config
 from db_connector import PostgresConnector
 import os
@@ -14,17 +14,15 @@ def train_model():
     # 1. Initialize Vanna
     print("\n1. Initializing Vanna...")
     vanna_config = {
-        "pucho_api_key": Config.PUCHO_API_KEY,
-        "pucho_api_url": Config.PUCHO_API_URL,
-        "pucho_user_id": Config.PUCHO_USER_ID,
-        "pucho_model": Config.PUCHO_MODEL,
+        "ollama_host": Config.OLLAMA_HOST,
+        "ollama_model": Config.OLLAMA_MODEL,
         "model": Config.VANNA_MODEL_NAME,
         "similarity_threshold": Config.SIMILARITY_THRESHOLD,
         "n_results_sql": Config.N_RESULTS_SQL,
         "n_results_ddl": Config.N_RESULTS_DDL,
         "n_results_doc": Config.N_RESULTS_DOC,
     }
-    vn = VannaPucho(config=vanna_config)
+    vn = VannaOllama(config=vanna_config)
 
     # 2. Extract Schema from Database
     print("\n2. Connecting to Supabase to extract schema...")

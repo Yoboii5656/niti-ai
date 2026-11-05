@@ -9,7 +9,7 @@ Usage:
 3. Run this script to train your model
 """
 
-from vanna_pucho import VannaPucho
+from vanna_ollama import VannaOllama
 from config import Config
 import sys
 from db_connector import PostgresConnector
@@ -18,25 +18,13 @@ from db_connector import PostgresConnector
 # STEP 1: Initialize Vanna
 # ==============================================================================
 
-# Initialize with Pucho API configuration from Config class
+# Initialize with local Ollama configuration from Config class
 vanna_config = {
-    "pucho_api_key": Config.PUCHO_API_KEY,
-    "pucho_api_url": Config.PUCHO_API_URL,
-    "pucho_user_id": Config.PUCHO_USER_ID,
-    "pucho_model": Config.PUCHO_MODEL,
+    "ollama_host": Config.OLLAMA_HOST,
+    "ollama_model": Config.OLLAMA_MODEL,
     "model": Config.VANNA_MODEL_NAME,
 }
-vn = VannaPucho(config=vanna_config)
-
-# Connect to your PostgreSQL (Supabase) database
-# Credentials extracted from SUPABASE_CONNECTION_STRING
-vn.connect_to_postgres(
-    host="db.qzgqsrkyhoxccfzaelkr.supabase.co",
-    dbname="postgres",
-    user="postgres",
-    password="Manav553655",
-    port=5432,
-)
+vn = VannaOllama(config=vanna_config)
 
 # ==============================================================================
 # STEP 2: Train with DDL (Automatic)

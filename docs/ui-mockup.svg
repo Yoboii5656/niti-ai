@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" font-family="Segoe UI, Inter, sans-serif">
+  <defs>
+    <linearGradient id="logo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6366f1"/>
+      <stop offset="1" stop-color="#4338ca"/>
+    </linearGradient>
+  </defs>
+
+  <!-- app background -->
+  <rect width="1200" height="760" fill="#0e0e10"/>
+
+  <!-- ============ Sidebar ============ -->
+  <rect x="0" y="0" width="272" height="760" fill="#141416"/>
+  <rect x="271.5" y="0" width="1" height="760" fill="#26262a"/>
+
+  <!-- brand -->
+  <rect x="20" y="20" width="30" height="30" rx="9" fill="url(#logo)"/>
+  <ellipse cx="35" cy="31" rx="7" ry="2.3" fill="none" stroke="#fff" stroke-width="1.6"/>
+  <path d="M28 31v6c0 1.3 3.1 2.3 7 2.3s7-1 7-2.3v-6" fill="none" stroke="#fff" stroke-width="1.6"/>
+  <text x="60" y="34" fill="#ededee" font-size="15" font-weight="600">Niti AI</text>
+  <text x="60" y="48" fill="#6a6a72" font-size="11">SQL assistant</text>
+
+  <!-- new chat -->
+  <rect x="16" y="66" width="240" height="40" rx="8" fill="#161618" stroke="#35353a"/>
+  <path d="M34 86h14M41 79v14" stroke="#ededee" stroke-width="2" stroke-linecap="round"/>
+  <text x="58" y="91" fill="#ededee" font-size="14" font-weight="500">New chat</text>
+
+  <!-- search -->
+  <rect x="16" y="120" width="240" height="36" rx="8" fill="#19191c" stroke="#26262a"/>
+  <circle cx="37" cy="138" r="5" fill="none" stroke="#6a6a72" stroke-width="1.6"/>
+  <text x="52" y="142" fill="#6a6a72" font-size="13">Search conversations</text>
+
+  <!-- conversation group -->
+  <text x="26" y="182" fill="#6a6a72" font-size="11" font-weight="600" letter-spacing="1">TODAY</text>
+  <rect x="16" y="192" width="240" height="34" rx="8" fill="#28282c"/>
+  <circle cx="34" cy="209" r="5.5" fill="none" stroke="#6366f1" stroke-width="1.6"/>
+  <text x="50" y="213" fill="#ededee" font-size="13.5">Top 10 product sales</text>
+
+  <g fill="#a0a0a8" font-size="13.5">
+    <text x="50" y="247">Receivables outstanding</text>
+    <text x="50" y="281">Trial balance summary</text>
+    <text x="50" y="315">Cash vs credit sales</text>
+  </g>
+  <g stroke="#6a6a72" stroke-width="1.6" fill="none">
+    <circle cx="34" cy="243" r="5.5"/><circle cx="34" cy="277" r="5.5"/><circle cx="34" cy="311" r="5.5"/>
+  </g>
+
+  <!-- sidebar bottom -->
+  <rect x="0" y="690" width="272" height="1" fill="#26262a"/>
+  <text x="46" y="715" fill="#a0a0a8" font-size="13.5">Check training data</text>
+  <text x="46" y="740" fill="#a0a0a8" font-size="13.5">Dark mode</text>
+  <text x="240" y="740" fill="#6a6a72" font-size="12" text-anchor="end">on</text>
+
+  <!-- ============ Topbar ============ -->
+  <rect x="272" y="0" width="928" height="52" fill="#121214"/>
+  <rect x="272" y="51.5" width="928" height="1" fill="#26262a"/>
+  <rect x="290" y="9" width="34" height="34" rx="8" fill="#19191c"/>
+  <text x="340" y="31" fill="#ededee" font-size="14" font-weight="500">Top 10 product sales</text>
+  <text x="1150" y="31" fill="#6a6a72" font-size="12.5" text-anchor="end">Classic UI</text>
+
+  <!-- ============ Thread ============ -->
+  <!-- user message -->
+  <rect x="470" y="86" width="30" height="30" rx="8" fill="#28282c" stroke="#26262a"/>
+  <text x="485" y="106" fill="#ededee" font-size="12" font-weight="600" text-anchor="middle">You</text>
+  <text x="512" y="100" fill="#ededee" font-size="13" font-weight="600">You</text>
+  <text x="512" y="120" fill="#ededee" font-size="15">Show me the top 10 products by total sales value.</text>
+
+  <!-- ai message -->
+  <rect x="470" y="156" width="30" height="30" rx="8" fill="url(#logo)"/>
+  <ellipse cx="485" cy="167" rx="7" ry="2.3" fill="none" stroke="#fff" stroke-width="1.5"/>
+  <path d="M478 167v6c0 1.3 3.1 2.3 7 2.3s7-1 7-2.3v-6" fill="none" stroke="#fff" stroke-width="1.5"/>
+  <text x="512" y="170" fill="#ededee" font-size="13" font-weight="600">Niti AI</text>
+  <text x="512" y="190" fill="#ededee" font-size="15">Here are the top 10 products by sales value.</text>
+
+  <!-- SQL block -->
+  <rect x="512" y="206" width="600" height="104" rx="12" fill="#161618" stroke="#26262a"/>
+  <rect x="512" y="206" width="600" height="34" rx="12" fill="#19191c"/>
+  <rect x="512" y="228" width="600" height="12" fill="#19191c"/>
+  <text x="530" y="228" fill="#a0a0a8" font-size="12" font-weight="500">Generated SQL</text>
+  <g font-family="JetBrains Mono, monospace" font-size="12.5">
+    <text x="530" y="262"><tspan fill="#6366f1">SELECT</tspan><tspan fill="#ededee"> item, </tspan><tspan fill="#fbbf24">SUM</tspan><tspan fill="#ededee">(amount) AS total</tspan></text>
+    <text x="530" y="280"><tspan fill="#6366f1">FROM</tspan><tspan fill="#ededee"> trn_inventory</tspan></text>
+    <text x="530" y="298"><tspan fill="#6366f1">GROUP BY</tspan><tspan fill="#ededee"> item </tspan><tspan fill="#6366f1">ORDER BY</tspan><tspan fill="#ededee"> total </tspan><tspan fill="#6366f1">DESC LIMIT</tspan><tspan fill="#fbbf24"> 10</tspan><tspan fill="#ededee">;</tspan></text>
+  </g>
+
+  <!-- results block -->
+  <rect x="512" y="322" width="600" height="190" rx="12" fill="#161618" stroke="#26262a"/>
+  <rect x="512" y="322" width="600" height="34" rx="12" fill="#19191c"/>
+  <rect x="512" y="344" width="600" height="12" fill="#19191c"/>
+  <text x="530" y="344" fill="#a0a0a8" font-size="12" font-weight="500">Result</text>
+  <text x="1094" y="344" fill="#a0a0a8" font-size="11" text-anchor="end" font-family="JetBrains Mono, monospace">10 rows</text>
+  <!-- table header -->
+  <rect x="512" y="356" width="600" height="28" fill="#19191c"/>
+  <text x="530" y="374" fill="#a0a0a8" font-size="11" font-family="JetBrains Mono, monospace" letter-spacing="1">ITEM</text>
+  <text x="900" y="374" fill="#a0a0a8" font-size="11" font-family="JetBrains Mono, monospace" letter-spacing="1">TOTAL</text>
+  <!-- rows -->
+  <g font-family="JetBrains Mono, monospace" font-size="12.5" fill="#ededee">
+    <text x="530" y="402">Steel Rod 12mm</text><text x="900" y="402">4,82,300</text>
+    <text x="530" y="428">Cement OPC 53</text><text x="900" y="428">3,91,150</text>
+    <text x="530" y="454">PVC Pipe 4in</text><text x="900" y="454">2,74,900</text>
+    <text x="530" y="480">Paint Enamel</text><text x="900" y="480">1,96,420</text>
+  </g>
+  <g stroke="#26262a" stroke-width="1">
+    <line x1="512" y1="412" x2="1112" y2="412"/>
+    <line x1="512" y1="438" x2="1112" y2="438"/>
+    <line x1="512" y1="464" x2="1112" y2="464"/>
+    <line x1="512" y1="490" x2="1112" y2="490"/>
+  </g>
+
+  <!-- ============ Composer ============ -->
+  <rect x="470" y="688" width="642" height="52" rx="16" fill="#161618" stroke="#35353a"/>
+  <text x="494" y="718" fill="#6a6a72" font-size="15">Ask anything about your database…</text>
+  <rect x="1066" y="696" width="36" height="36" rx="10" fill="#6366f1"/>
+  <path d="M1084 726v-20M1077 713l7-7 7 7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

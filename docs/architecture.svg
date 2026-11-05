@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="Inter, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#6366f1"/>
+    </marker>
+    <marker id="arrowG" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#22c55e"/>
+    </marker>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101014"/>
+      <stop offset="1" stop-color="#17171c"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="960" height="680" fill="url(#bg)"/>
+  <text x="480" y="44" text-anchor="middle" fill="#ededee" font-size="26" font-weight="700">Niti AI — Text-to-SQL Architecture</text>
+  <text x="480" y="68" text-anchor="middle" fill="#a0a0a8" font-size="14">Natural language → RAG → local LLM → self-correcting SQL → PostgreSQL</text>
+
+  <rect x="400" y="96" width="160" height="48" rx="12" fill="#1b1b33" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="480" y="125" text-anchor="middle" fill="#ededee" font-size="15" font-weight="600">👤  User (Browser)</text>
+
+  <rect x="360" y="178" width="240" height="56" rx="12" fill="#161618" stroke="#35353a" stroke-width="1.5"/>
+  <text x="480" y="202" text-anchor="middle" fill="#ededee" font-size="14" font-weight="600">🌐  Custom Dark Web UI</text>
+  <text x="480" y="221" text-anchor="middle" fill="#a0a0a8" font-size="12">templates/ui.html · served at / and /ui</text>
+
+  <rect x="320" y="268" width="320" height="70" rx="12" fill="#161618" stroke="#35353a" stroke-width="1.5"/>
+  <text x="480" y="292" text-anchor="middle" fill="#ededee" font-size="14" font-weight="600">🐍  Flask Web App — app.py</text>
+  <text x="480" y="311" text-anchor="middle" fill="#a0a0a8" font-size="12">NoChartVannaFlaskApp (charts disabled)</text>
+  <text x="480" y="328" text-anchor="middle" fill="#a0a0a8" font-size="12">Vanna REST API · /api/v0/* · port 8084</text>
+
+  <rect x="300" y="372" width="360" height="104" rx="12" fill="#13131f" stroke="#6366f1" stroke-width="1.6"/>
+  <text x="480" y="396" text-anchor="middle" fill="#ededee" font-size="14" font-weight="700">🧠  Vanna Core — vanna_ollama.py</text>
+  <text x="480" y="416" text-anchor="middle" fill="#a0a0a8" font-size="12">VannaOllama (ChromaDB_VectorStore + VannaBase)</text>
+  <rect x="320" y="428" width="150" height="34" rx="8" fill="#201d12" stroke="#fbbf24" stroke-width="1"/>
+  <text x="395" y="450" text-anchor="middle" fill="#fbbf24" font-size="11.5">Greeting short-circuit</text>
+  <rect x="490" y="428" width="150" height="34" rx="8" fill="#12231a" stroke="#22c55e" stroke-width="1"/>
+  <text x="565" y="450" text-anchor="middle" fill="#22c55e" font-size="11.5">Self-correct ×3</text>
+
+  <rect x="40" y="392" width="210" height="76" rx="12" fill="#161618" stroke="#35353a" stroke-width="1.5"/>
+  <text x="145" y="418" text-anchor="middle" fill="#ededee" font-size="14" font-weight="600">💾  ChromaDB</text>
+  <text x="145" y="437" text-anchor="middle" fill="#a0a0a8" font-size="11.5">chroma.sqlite3 + UUID dirs</text>
+  <text x="145" y="454" text-anchor="middle" fill="#a0a0a8" font-size="11.5">DDL · examples · docs (RAG)</text>
+
+  <rect x="710" y="392" width="210" height="76" rx="12" fill="#161618" stroke="#35353a" stroke-width="1.5"/>
+  <text x="815" y="418" text-anchor="middle" fill="#ededee" font-size="14" font-weight="600">🦙  Ollama LLM</text>
+  <text x="815" y="437" text-anchor="middle" fill="#a0a0a8" font-size="11.5">localhost:11434</text>
+  <text x="815" y="454" text-anchor="middle" fill="#a0a0a8" font-size="11.5">qwen2.5-coder:7b-instruct</text>
+
+  <rect x="330" y="560" width="300" height="80" rx="12" fill="#12231a" stroke="#22c55e" stroke-width="1.6"/>
+  <text x="480" y="588" text-anchor="middle" fill="#ededee" font-size="14" font-weight="700">🐘  Supabase PostgreSQL</text>
+  <text x="480" y="608" text-anchor="middle" fill="#a0a0a8" font-size="11.5">Tally-style accounting DB</text>
+  <text x="480" y="625" text-anchor="middle" fill="#a0a0a8" font-size="11.5">mst_* masters · trn_* transactions (36 tables)</text>
+
+  <line x1="480" y1="144" x2="480" y2="176" stroke="#6366f1" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="480" y1="234" x2="480" y2="266" stroke="#6366f1" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="480" y1="338" x2="480" y2="370" stroke="#6366f1" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <line x1="300" y1="424" x2="252" y2="428" stroke="#6366f1" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="276" y="415" text-anchor="middle" fill="#8f8fb0" font-size="11">RAG</text>
+
+  <line x1="660" y1="416" x2="708" y2="420" stroke="#6366f1" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="708" y1="440" x2="660" y2="446" stroke="#6366f1" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="684" y="408" text-anchor="middle" fill="#8f8fb0" font-size="11">prompt</text>
+  <text x="684" y="470" text-anchor="middle" fill="#8f8fb0" font-size="11">SQL</text>
+
+  <line x1="480" y1="476" x2="480" y2="558" stroke="#22c55e" stroke-width="2" marker-end="url(#arrowG)"/>
+  <text x="520" y="520" text-anchor="middle" fill="#6fd99a" font-size="11">execute SQL</text>
+  <path d="M560,560 C620,520 620,500 600,476" fill="none" stroke="#22c55e" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrowG)"/>
+  <text x="628" y="516" text-anchor="middle" fill="#6fd99a" font-size="11">rows / error</text>
+
+  <text x="480" y="668" text-anchor="middle" fill="#6a6a72" font-size="11">Request path: User → UI → Flask/Vanna → (greeting? → text) · RAG + LLM → self-correct loop → Postgres → result table</text>
+</svg>
